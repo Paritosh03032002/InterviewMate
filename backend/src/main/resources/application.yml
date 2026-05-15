@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: interviewmate
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/interviewmate}
+    username: ${DB_USER:interviewmate}
+    password: ${DB_PASSWORD:interviewmate}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.7
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-long-random-base64-encoded-string-please-please-please}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.paritosh.interviewmate: DEBUG
